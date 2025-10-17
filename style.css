@@ -1,0 +1,140 @@
+* { box-sizing: border-box; margin:0; padding:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #0f0f0f; color: #ffffff; }
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1a1a1a;
+    padding: 10px 30px;
+    border-bottom: 2px solid #e10600;
+}
+
+.topbar-logo {
+    height: 40px;
+    width: auto;
+}
+
+.conexion {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    background: linear-gradient(90deg, #e10600, #ff4500);
+    padding: 8px 16px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+header {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.header-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.selectioner-groupe input { display: none; }
+
+.selectioner { 
+    display: flex; 
+    justify-content: center; 
+    gap: 40px; 
+    padding: 60px 20px; 
+}
+
+.selectioner-item { 
+    flex: 0 0 auto; 
+    width: 150px; 
+    height: 150px; 
+    background:#1c1c1c; 
+    border-radius:20px;
+    display:flex; 
+    transition: all 0.2s;
+    border: 5px solid transparent;
+    overflow:hidden;
+}
+.selectioner-item img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transition: transform 0.5s; 
+}
+
+#avengers:checked ~ .selectioner label[for="avengers"],
+#xmen:checked ~ .selectioner label[for="xmen"],
+#guardians:checked ~ .selectioner label[for="guardians"],
+#fantastic:checked ~ .selectioner label[for="fantastic"],
+#defenders:checked ~ .selectioner label[for="defenders"] {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.7);
+    border: 3px solid #ff0000;
+}
+.selectioner-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+}
+
+.description { 
+    display:flex; 
+    justify-content:center; 
+    position:relative; 
+    height: 200px; 
+    margin-bottom:50px; 
+}
+
+.card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all 0.5s ease;
+    background: #1c1c1c;
+    border-radius: 16px;
+    padding: 90px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.card-img {
+    width: 40%;
+    border-radius: 16px;
+    object-fit: cover;
+    height: 450px;
+}
+
+.card-text {
+    flex: 1;
+}
+
+.card-text h2 {
+    color: #ff4500;
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255,0,0,0.6);
+}
+
+.card-text p {
+    color: #ccc;
+    line-height: 1.5;
+    font-size: 16px;
+}
+
+#avengers:checked ~ .description #desc-avengers,
+#xmen:checked ~ .description #desc-xmen,
+#guardians:checked ~ .description #desc-guardians,
+#fantastic:checked ~ .description #desc-fantastic,
+#defenders:checked ~ .description #desc-defenders {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media {.selectioner-item { width:260px; height:120px; font-size:16px;} }
